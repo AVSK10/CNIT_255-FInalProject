@@ -31,8 +31,8 @@ import javax.swing.SwingConstants;
  * Layer rule (brief 2.4): no java.sql here, and no repository is named.
  * Its widgets stay private; the Controller talks to it through methods.
  *
- * @author Aryan Kondapalli
  * @author Lakulish Saini
+ * @author Aryan Kondapalli
  */
 public class ItemView extends JFrame {
 
