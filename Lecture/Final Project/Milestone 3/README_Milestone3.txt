@@ -9,18 +9,22 @@ Changes are lost when you close the application. Persistence is planned
 for Milestone 4.
 
 MILESTONE 3 SOURCE FILES
+File names follow brief 2.1 (Item*), as the Gradescope autograder expects.
+
 boardgamelibrary/
-  Main.java
+  Main.java              Swing launcher (new in M3)
+  ConsoleMain.java       Milestone 2 console demo, renamed from Main
   model/
-    Game.java
-    GameRepository.java
-    InMemoryGameRepository.java
+    Item.java            board game entity (was Game.java in M2)
+    ItemRepository.java
+    InMemoryItemRepository.java
   view/
-    GameView.java
-    GameTableModel.java
+    ItemView.java        extends JFrame
+    ItemTableModel.java  extends AbstractTableModel
+    package-info.java
   controller/
-    GameController.java
-    GameInputValidator.java
+    ItemController.java
+    package-info.java
 
 REQUIREMENTS
 - A Java Development Kit (JDK), version 8 or later.
@@ -30,8 +34,11 @@ COMPILE AND RUN
 Open a terminal in this Milestone 3 directory (the folder containing
 the boardgamelibrary directory), then run:
 
-  javac -d out boardgamelibrary/model/*.java boardgamelibrary/view/*.java boardgamelibrary/controller/*.java boardgamelibrary/Main.java
-  java -cp out boardgamelibrary.Main
+  javac -d out boardgamelibrary/*.java boardgamelibrary/model/*.java boardgamelibrary/view/*.java boardgamelibrary/controller/*.java
+  java -cp out boardgamelibrary.Main          (GUI)
+  java -cp out boardgamelibrary.ConsoleMain   (M2 console demo)
+
+In NetBeans, set Properties > Run > Main Class to boardgamelibrary.Main.
 
 For Windows Command Prompt, use the equivalent Java compilation command
 with individual source files or a build tool if wildcard expansion is
@@ -49,20 +56,23 @@ VALIDATION
 - Title and publisher cannot be blank.
 - Price must be numeric, finite, and nonnegative.
 - Update and Delete require a selected game.
-- Errors are shown in the status area rather than silently ignored.
+- Errors are shown in red in the status area; successes in green.
+- Delete asks for Yes/No confirmation before removing anything.
+- On startup, an empty repository is filled with ten sample games.
 
 DESIGN
 - model/: entity, CRUD interface, and ArrayList implementation.
 - view/: Swing window and read-only table model, without storage logic.
 - controller/: routes user actions to the repository and updates the view.
 - Main: builds Swing components using SwingUtilities.invokeLater.
-- The controller depends on GameRepository, not on the concrete
-  InMemoryGameRepository class.
-- Replacing the repository in Main is reserved for Milestone 4.
+- The controller depends on ItemRepository, not on the concrete
+  InMemoryItemRepository class.
+- Replacing the repository line in Main is reserved for Milestone 4
+  (see the comment there).
 
 MILESTONE 3 BOUNDARY
-This submission intentionally does not contain OracleGameRepository,
-database configuration, seed data, or persistence. Those belong to the
+This submission intentionally does not contain PersistentItemRepository,
+database configuration, or persistence. Those belong to the
 final milestone.
 
 TEAM DOCUMENTATION

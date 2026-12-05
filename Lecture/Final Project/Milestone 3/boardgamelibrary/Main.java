@@ -1,29 +1,34 @@
 package boardgamelibrary;
 
-import boardgamelibrary.controller.GameController;
-import boardgamelibrary.model.GameRepository;
-import boardgamelibrary.model.InMemoryGameRepository;
-import boardgamelibrary.view.GameView;
+import boardgamelibrary.controller.ItemController;
+import boardgamelibrary.model.InMemoryItemRepository;
+import boardgamelibrary.model.ItemRepository;
+import boardgamelibrary.view.ItemView;
 
 import java.time.LocalDateTime;
 import javax.swing.SwingUtilities;
 
 /**
- * Starts the Board Game Library GUI using the in-memory repository.
- * The repository implementation can be changed here for Milestone 4.
+ * Milestone 3: starts the Board Game Library Swing application.
+ * Unit 12 - every Swing object is built on the event dispatch thread,
+ * inside SwingUtilities.invokeLater (brief 2.5).
+ * The M2 console demo still runs as ConsoleMain.
  *
  * @author Aryan Kondapalli
  * @author Lakulish Saini
  */
 public class Main {
+
     public static void main(String[] args) {
         System.out.println(System.getProperty("user.name"));
         System.out.println(LocalDateTime.now());
 
         SwingUtilities.invokeLater(() -> {
-            GameRepository repository = new InMemoryGameRepository();
-            GameView view = new GameView();
-            new GameController(repository, view);
+            ItemRepository repository = new InMemoryItemRepository();
+            // In M4 the line above becomes:
+            // ItemRepository repository = new PersistentItemRepository();
+            ItemView view = new ItemView();
+            new ItemController(repository, view);
             view.setVisible(true);
         });
     }

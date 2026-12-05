@@ -9,7 +9,7 @@ import java.util.Locale;
  * @author Aryan Kondapalli
  * @author Lakulish Saini
  */
-public class Game {
+public class Item {
     private int id;
     private String title;
     private String publisher;
@@ -17,12 +17,12 @@ public class Game {
     private boolean isExpansion;
 
     /** Creates a new game that has not yet been assigned a database id. */
-    public Game(String title, String publisher, double price, boolean isExpansion) {
+    public Item(String title, String publisher, double price, boolean isExpansion) {
         this(0, title, publisher, price, isExpansion);
     }
 
     /** Creates a game with an existing id, such as one loaded from storage. */
-    public Game(int id, String title, String publisher, double price, boolean isExpansion) {
+    public Item(int id, String title, String publisher, double price, boolean isExpansion) {
         this.id = checkedId(id);
         this.title = checkedText(title, "Game title");
         this.publisher = checkedText(publisher, "Publisher");
@@ -31,7 +31,7 @@ public class Game {
     }
 
     /** Copy constructor so the repository does not expose its stored objects. */
-    public Game(Game other) {
+    public Item(Item other) {
         this(other.getId(), other.getTitle(), other.getPublisher(),
                 other.getPrice(), other.isExpansion());
     }

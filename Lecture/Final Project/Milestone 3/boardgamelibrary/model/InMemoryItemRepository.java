@@ -10,48 +10,48 @@ import java.util.List;
  * @author Aryan Kondapalli
  * @author Lakulish Saini
  */
-public class InMemoryGameRepository implements GameRepository {
-    private final List<Game> games = new ArrayList<>();
+public class InMemoryItemRepository implements ItemRepository {
+    private final List<Item> games = new ArrayList<>();
     private int nextId = 1;
 
-    /** Returns a defensive copy of the collection and each Game object. */
+    /** Returns a defensive copy of the collection and each Item object. */
     @Override
-    public List<Game> findAll() {
-        List<Game> result = new ArrayList<>();
-        for (Game game : games) {
-            result.add(new Game(game));
+    public List<Item> findAll() {
+        List<Item> result = new ArrayList<>();
+        for (Item game : games) {
+            result.add(new Item(game));
         }
         return result;
     }
 
     @Override
-    public Game findById(int id) {
-        for (Game game : games) {
+    public Item findById(int id) {
+        for (Item game : games) {
             if (game.getId() == id) {
-                return new Game(game);
+                return new Item(game);
             }
         }
         return null;
     }
 
     @Override
-    public Game save(Game game) {
+    public Item save(Item game) {
         if (game == null) {
             throw new IllegalArgumentException("Cannot save a null game.");
         }
 
         if (game.getId() == 0) {
-            Game storedGame = new Game(game);
+            Item storedGame = new Item(game);
             storedGame.setId(nextId++);
             games.add(storedGame);
-            return new Game(storedGame);
+            return new Item(storedGame);
         }
 
         for (int i = 0; i < games.size(); i++) {
             if (games.get(i).getId() == game.getId()) {
-                Game storedGame = new Game(game);
+                Item storedGame = new Item(game);
                 games.set(i, storedGame);
-                return new Game(storedGame);
+                return new Item(storedGame);
             }
         }
 
