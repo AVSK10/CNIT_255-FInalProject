@@ -102,23 +102,13 @@ public class ItemController {
     /**
      * Turns the form's text into an Item, or returns null after telling
      * the user what is wrong. The form is left as it is, so the user keeps
-     * everything they typed (brief 2.6). This is M2's validation, moved here.
+     * everything they typed (brief 2.6).
      */
     private Item readForm(int id) {
-        String priceText = view.getPriceInput().trim();
-        if (priceText.isEmpty()) {
-            view.showError("Price is required.");
-            return null;
-        }
-        double price;
         try {
-            price = Double.parseDouble(priceText);
-        } catch (NumberFormatException e) {
-            view.showError("Price must be a number, for example 39.99.");
-            return null;
-        }
-        try {
-            // The entity's setters check the title, publisher and negative price.
+            // ItemInputValidator checks the price text is a number;
+            // the entity's setters check the title, publisher and negative price.
+            double price = ItemInputValidator.parsePrice(view.getPriceInput());
             return new Item(id, view.getTitleInput(), view.getPublisherInput(),
                     price, view.isExpansionInput());
         } catch (IllegalArgumentException e) {

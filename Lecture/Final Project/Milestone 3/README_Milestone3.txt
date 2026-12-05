@@ -24,6 +24,7 @@ boardgamelibrary/
     package-info.java
   controller/
     ItemController.java
+    ItemInputValidator.java  price parsing used by ItemController (upload it too)
     package-info.java
 
 REQUIREMENTS
