@@ -51,6 +51,6 @@ Both partners reviewed the result.
 
 We both agree this is an accurate account of who did what.
 
-Partner 1: Aryan Kondapalli ______________________
-Partner 2: Lakulish Saini ______________________
+Partner 1: /s/ Aryan Kondapalli (read and signed December 4, 2026)
+Partner 2: /s/ Lakulish Saini (read and signed December 4, 2026)
 Date: December 4, 2026
